@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Mini AI — Ask anything</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#24334a;--text:#edf3fb;--muted:#9aabc1;--accent:#69d5c1;--blue:#7ba8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#203b59 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:min(900px,100%);min-height:100vh;display:flex;flex-direction:column;padding:24px 22px 18px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#69d5c1,#6b9cff);display:grid;place-items:center;color:#071523;font-weight:900;font-size:21px}
+h1{font-size:21px;margin:0;letter-spacing:-.4px}.sub{font-size:13px;color:var(--muted)}button{font:inherit;cursor:pointer}
+#newChat{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:9px 13px}
+main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;margin:auto 0 26px;padding:38px 12px 10px}.welcome h2{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 12px}.welcome p{color:var(--muted);margin:0 auto;max-width:520px}
+.suggestions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}.suggestions button{border:1px solid var(--line);background:#142137;color:#c9d8e9;border-radius:999px;padding:9px 13px;font-size:14px}
+#messages{display:flex;flex-direction:column;gap:18px;padding:25px 2px;overflow-y:auto;flex:1}.msg{display:flex;gap:12px;align-items:flex-start;max-width:100%}.avatar{flex:0 0 32px;height:32px;border-radius:11px;background:#1b2c43;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:13px 16px;border-radius:4px 16px 16px 16px;max-width:min(720px,calc(100% - 44px));font-size:16px}.user{flex-direction:row-reverse}.user .avatar{background:#244b60;color:#d7fff5}.user .bubble{background:#183449;border-color:#28536a;border-radius:16px 4px 16px 16px}
+.composer{border:1px solid #31445e;background:#111c2e;border-radius:18px;padding:10px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 15px 50px #0003}.composer textarea{flex:1;resize:none;max-height:160px;min-height:48px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:11px 10px}.composer textarea::placeholder{color:#8294ad}.send{height:46px;min-width:48px;border:0;border-radius:13px;background:var(--accent);color:#071923;font-weight:800;font-size:19px}.send:disabled{opacity:.45;cursor:wait}.hint{text-align:center;color:#8192a8;font-size:12px;padding:10px 0 0}.typing{color:var(--muted);font-size:14px;padding:0 0 12px 44px}
+@media(max-width:600px){.app{padding:14px 13px}.welcome{padding-top:24px}.bubble{font-size:15px}.suggestions button{font-size:13px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">M</div><div><h1>Mini AI</h1><div class="sub">A simple assistant for curious minds</div></div></div><button id="newChat">＋ New chat</button></header>
+<main><section class="welcome" id="welcome"><h2>What would you like to know?</h2><p>Ask questions, learn something new, get help with ideas, or explore a topic. Start anywhere.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>Mini AI is thinking…</div></main>
+<form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Mini AI…" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form>
+<div class="hint">AI can make mistakes. Check important information with reliable sources.</div>
+</div>
+<script>
+const form=document.querySelector('#form'),input=document.querySelector('#prompt'),messages=document.querySelector('#messages'),welcome=document.querySelector('#welcome'),typing=document.querySelector('#typing'),send=document.querySelector('#send');
+let history=[];
+function add(role,text){welcome.style.display='none';const row=document.createElement('div');row.className='msg '+(role==='user'?'user':'assistant');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'YOU':'M';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);messages.append(row);messages.scrollTop=messages.scrollHeight}
+async function ask(text){if(!text.trim()||send.disabled)return;add('user',text);history.push({role:'user',content:text});input.value='';input.style.height='auto';send.disabled=true;typing.hidden=false;
+try{const r=await fetch('/api/mini-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-16)})});const data=await r.json();if(!r.ok)throw new Error(data.error||'The assistant is temporarily unavailable.');const reply=data.reply||'I could not create a response. Please try again.';add('assistant',reply);history.push({role:'assistant',content:reply})}
+catch(e){add('assistant',e.message+' If this is a new deployment, check that GROQ_API_KEY is configured in the server environment.')}
+finally{typing.hidden=true;send.disabled=false;input.focus()}}
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px'});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));
+document.querySelector('#newChat').addEventListener('click',()=>{history=[];messages.replaceChildren();welcome.style.display='block';input.focus()});
+</script></body></html>
