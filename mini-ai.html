@@ -29,22 +29,36 @@ const form=document.querySelector('#form'),input=document.querySelector('#prompt
 let history=[];
 function add(role,text){welcome.style.display='none';const row=document.createElement('div');row.className='msg '+(role==='user'?'user':'assistant');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'YOU':'M';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);messages.append(row);messages.scrollTop=messages.scrollHeight}
 function localReply(raw){
- const q=raw.trim(),s=q.toLowerCase();
- if(/^(hi|hello|hey|hii|good morning|good evening)\b/.test(s)) return "Hello! I'm Mini AI. I can help with study topics, basic maths, coding concepts, business planning, and writing. What would you like to work on?";
- if(/\b(thank you|thanks)\b/.test(s)) return "You're welcome! Feel free to ask another question.";
- if(/\b(your name|who are you|what can you do)\b/.test(s)) return "I'm Mini AI, a lightweight assistant that runs directly in this webpage. I don't use an AI service or API key. I can respond to common topics using built-in guidance and simple tools.";
- if(/\b(\d+(?:\.\d+)?)\s*([+*/-])\s*(\d+(?:\.\d+)?)\b/.test(s)){
-  const m=s.match(/(\d+(?:\.\d+)?)\s*([+*/-])\s*(\d+(?:\.\d+)?)/),a=Number(m[1]),b=Number(m[3]),v=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:b===0?null:a/b;
-  return v===null?"Division by zero is undefined.":`The result is ${v}.`;
+ const s=raw.trim().toLowerCase();
+ const has=re=>re.test(s);
+ if(!s)return "Please type a question.";
+ if(has(/^(hi|hello|hey|hii|good morning|good afternoon|good evening)\b/))return "Hello! I'm Mini AI. Ask me about learning, maths, science, technology, coding, business, writing, planning, or everyday topics.";
+ if(has(/\b(thank you|thanks|thx)\b/))return "You're welcome! What else would you like help with?";
+ if(has(/\b(your name|who are you|what can you do|are you ai)\b/))return "I'm Mini AI, a lightweight assistant built into this website. I work without an external AI service or API key, using built-in topic guidance and tools. I cannot learn new facts or understand every question like a large AI model.";
+ if(has(/\b(weather|forecast|news|latest|current events|today's headlines|current time)\b/))return "I don't have live internet or real-time information in offline mode. Please check a reliable current source for this information.";
+ if(has(/\b(password|hack someone|steal account|malware|bypass security)\b/))return "I can't help break into accounts or bypass security. If you're protecting your own account or device, tell me what you're securing and I can suggest safe steps.";
+ if(has(/\b(chest pain|can't breathe|cannot breathe|severe bleeding|unconscious|stroke symptoms)\b/))return "This may be an emergency. Please tell a trusted adult and contact emergency services now. In India, call 112. Do not wait for an online response.";
+ const pct=s.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+ if(pct)return pct[1]+"% of "+pct[2]+" is "+(Number(pct[1])*Number(pct[2])/100)+".";
+ if(/^\s*[\d.+\-*/()% ]+\s*$/.test(raw)&&/\d/.test(raw)){
+  try{const t=raw.match(/\d+(?:\.\d+)?|[()+\-*/%]/g)||[];let i=0;
+   function atom(){const x=t[i++];if(x==="("){const v=sum();if(t[i++]!==")")throw 0;return v}if(x==="+")return atom();if(x==="-")return -atom();if(!x||!/^(\d+\.?\d*|\.\d+)$/.test(x))throw 0;return Number(x)}
+   function mul(){let v=atom();while(["*","/","%"].includes(t[i])){const op=t[i++],b=atom();if((op==="/"||op==="%")&&b===0)throw 0;v=op==="*"?v*b:op==="/"?v/b:v%b}return v}
+   function sum(){let v=mul();while(["+","-"].includes(t[i])){const op=t[i++],b=mul();v=op==="+"?v+b:v-b}return v}
+   const v=sum();if(i===t.length&&Number.isFinite(v))return "The answer is "+Number(v.toFixed(10))+".";
+  }catch(e){}
  }
- if(/\b(business|startup|entrepreneur|sell|customer)\b/.test(s)) return "A practical way to test a business idea:\n1. Choose one specific customer group.\n2. Identify one problem they already spend time or money solving.\n3. Speak with 10 potential customers.\n4. Offer a simple sample or pilot before investing heavily.\n5. Track real interest, costs, and repeat purchases.\n\nTell me your idea and location, and I can help make a simple validation plan.";
- if(/\b(code|coding|program|html|css|javascript|python)\b/.test(s)) return "I can help explain programming concepts and draft small examples. Start by describing what you want to build, which language you're using, and any error message. For a webpage, HTML structures the page, CSS styles it, and JavaScript adds behaviour.";
- if(/\b(email|letter|message|write|draft)\b/.test(s)) return "I can help prepare a clear draft. A useful structure is:\n• Subject: the main purpose\n• Greeting: address the reader politely\n• Main message: explain the request in a few sentences\n• Closing: thank them and include your name\n\nTell me who it is for and what you want to say.";
- if(/\b(study|exam|learn|explain|meaning|definition)\b/.test(s)) return "Let's break it down step by step. Share the exact topic, question, or a short passage. I can give you a simple explanation, key points, and a few practice questions.";
- if(/\b(science|physics|chemistry|biology|space|planet)\b/.test(s)) return "I can help with basic science explanations. Tell me the exact concept you're curious about, and I'll explain it in simple language with an everyday example.";
- if(/\b(plan|organize|schedule|goal)\b/.test(s)) return "To make a useful plan, start with one clear goal, list the tasks needed, arrange them by priority, and set a realistic deadline. Share your goal and available time and I'll help outline the steps.";
- if(/\b(help|how do i|how to)\b/.test(s)) return "I can offer built-in help for common questions about learning, basic calculations, coding, writing, and business ideas. Try asking one specific question so I can match it to the right guidance.";
- return "I can help with common topics, but this version works without an AI model, so it cannot understand or answer every question like a real AI chatbot. Try asking about basic maths, study explanations, coding concepts, writing, or business planning. For anything else, give me a little more context and I'll do my best with the built-in guidance.";
+ if(has(/\b(business|startup|entrepreneur|sell|customer|marketing|profit|revenue)\b/))return "A practical business framework:\n1. Define one customer group and one problem.\n2. Interview 10 potential customers before spending money.\n3. Check what alternatives they use and what they pay.\n4. Test a small offer or prototype.\n5. Calculate selling price minus all costs.\n6. Track enquiries, purchases and repeat customers.\n\nShare your idea, customer and budget for a more useful plan.";
+ if(has(/\b(code|coding|program|html|css|javascript|python|java|debug|error message|website|app)\b/))return "I can explain programming concepts, outline algorithms and draft small code examples. HTML structures a webpage, CSS styles it, and JavaScript adds behaviour. Tell me the language, what you want to build, and any exact error message.";
+ if(has(/\b(email|letter|message|write|draft|caption|essay|story|resume|application)\b/))return "I can help with emails, letters, essays, captions, stories and resumes. Tell me the audience, purpose, key points and preferred tone (formal, friendly, persuasive or simple).";
+ if(has(/\b(study|exam|learn|explain|meaning|definition|homework|summarize|summary)\b/))return "Send the exact topic, question or passage. I can organise it into a simple meaning, step-by-step explanation, key points, examples and practice questions.";
+ if(has(/\b(science|physics|chemistry|biology|space|planet|gravity|atom|cell|electricity)\b/))return "I can help explain science concepts at a beginner level. Tell me the exact concept and your class or learning level so I can make the explanation clearer.";
+ if(has(/\b(math|mathematics|algebra|geometry|equation|fraction|percentage|average|probability)\b/))return "I can help with basic calculations and explain maths steps. Type an expression such as (12 + 8) * 3, or send the full word problem with the values given.";
+ if(has(/\b(plan|organize|organise|schedule|goal|routine|timetable|productivity)\b/))return "Start with one measurable goal. Break it into small tasks, estimate the time, set priorities and review progress. Tell me your goal, deadline and available time for a step-by-step plan.";
+ if(has(/\b(compare|difference between|versus| vs )\b/))return "I can compare options using cost, benefits, limitations, risks and best-use cases. Tell me the two options and what matters most to you.";
+ if(has(/\b(health|symptom|pain|fever|medicine|medical)\b/))return "I can share general health information, but I can't diagnose or recommend medication. Describe the symptom, when it began and whether it is worsening. Please involve a trusted adult and a qualified healthcare professional. For urgent danger, call 112 in India.";
+ if(has(/\b(what is|define|meaning of|who is|where is|why does|how does|how to)\b/))return "I may be able to help, but this offline version has no general knowledge model or live search. Could you add the subject or context? For facts that need to be current, check a reliable up-to-date source.";
+ return "Thanks for your question. This Mini AI works without a connected AI model, so it cannot reliably answer every new question. I don't want to invent an answer. Try adding a specific topic or ask about maths, study, coding, writing, business or planning. Verify important facts with reliable sources.";
 }
 function ask(text){if(!text.trim()||send.disabled)return;add('user',text);input.value='';input.style.height='auto';send.disabled=true;const reply=localReply(text);window.setTimeout(()=>{add('assistant',reply);send.disabled=false;input.focus()},280)}
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
