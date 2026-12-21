@@ -30,6 +30,23 @@ let history=[];
 function add(role,text){welcome.style.display='none';const row=document.createElement('div');row.className='msg '+(role==='user'?'user':'assistant');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'YOU':'M';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);messages.append(row);messages.scrollTop=messages.scrollHeight}
 function localReply(raw){
  const s=raw.trim().toLowerCase();
+ const asksHelpline=/\b(helpline|help line|phone number|contact number|emergency number|medical number|ambulance number|doctor number|hospital number|call number)\b/.test(s)
+  || (/\b(number|contact)\b/.test(s) && /\b(medical|health|ambulance|poison|blood bank|emergency)\b/.test(s));
+ if(asksHelpline){
+  const poison=/\b(poison|poisoning|toxic|chemical|snake bite|snakebite)\b/.test(s);
+  const blood=/\b(blood|blood bank)\b/.test(s);
+  const ambulance=/\b(ambulance|accident|emergency|urgent)\b/.test(s);
+  const location=/\b(india|indian|karnataka|vijayapura|bijapur|bangalore|bengaluru|mysore|mysuru)\b/.test(s);
+  if(!location && /\b(country|outside india|abroad|international)\b/.test(s)) return "Helpline numbers depend on your country and region. Tell me your country and state or city so I can show relevant contacts. If someone is in immediate danger, call your local emergency number now.";
+  let out="Verified medical and emergency contacts for India (including Karnataka/Vijayapura listings):\n\n";
+  if(ambulance || (!poison && !blood)) out+="• 112 — India’s integrated emergency number, including ambulance response.\n• 108 — Ambulance service, including in Karnataka.\n• 102 — Ambulance/patient transport service; availability can vary by state.\n• 104 — Karnataka state health helpline.\n";
+  if(poison) out+="• 1800-425-1213 — CMC Vellore Poison Information Centre; 24 hours, 7 days.\n• 1800-425-0207 — JSS Mysuru Poison Information Centre; listed hours: Mon–Fri 9 AM–5 PM, Sat 9 AM–1 PM.\n";
+  if(blood) out+="• 1910 — Blood bank helpline listed by Vijayapura City Corporation; confirm local availability.\n";
+  if(!poison && !blood && !ambulance) out+="• 1800-425-1213 — CMC Vellore Poison Information Centre; 24 hours, 7 days.\n• 1910 — Blood bank helpline listed by Vijayapura City Corporation; local availability may vary.\n";
+  out+="\nIf this is an emergency, call 112 or 108 now; do not wait for an online reply. If a number does not connect, try 112 or contact the nearest hospital. Tell a trusted adult if you need help making the call.";
+  return out;
+ }
+
  const has=re=>re.test(s);
  if(!s)return "Please type a question.";
  if(has(/^(hi|hello|hey|hii|good morning|good afternoon|good evening)\b/))return "Hello! I'm Mini AI. Ask me about learning, maths, science, technology, coding, business, writing, planning, or everyday topics.";
