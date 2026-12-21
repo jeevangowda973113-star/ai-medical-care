@@ -10,7 +10,7 @@
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 18px}
 .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#69d5c1,#6b9cff);display:grid;place-items:center;color:#071523;font-weight:900;font-size:21px}
 h1{font-size:21px;margin:0;letter-spacing:-.4px}.sub{font-size:13px;color:var(--muted)}button{font:inherit;cursor:pointer}
-#newChat{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:9px 13px}
+#newChat{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:9px 13px}.nav-link{border:1px solid var(--line);background:#17243a;color:var(--accent);border-radius:11px;padding:9px 13px;text-decoration:none;font-size:14px;white-space:nowrap}
 main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;margin:auto 0 26px;padding:38px 12px 10px}.welcome h2{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 12px}.welcome p{color:var(--muted);margin:0 auto;max-width:520px}
 .suggestions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}.suggestions button{border:1px solid var(--line);background:#142137;color:#c9d8e9;border-radius:999px;padding:9px 13px;font-size:14px}
 #messages{display:flex;flex-direction:column;gap:18px;padding:25px 2px;overflow-y:auto;flex:1}.msg{display:flex;gap:12px;align-items:flex-start;max-width:100%}.avatar{flex:0 0 32px;height:32px;border-radius:11px;background:#1b2c43;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:13px 16px;border-radius:4px 16px 16px 16px;max-width:min(720px,calc(100% - 44px));font-size:16px}.user{flex-direction:row-reverse}.user .avatar{background:#244b60;color:#d7fff5}.user .bubble{background:#183449;border-color:#28536a;border-radius:16px 4px 16px 16px}
@@ -19,7 +19,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:
 </style>
 </head>
 <body><div class="app">
-<header><div class="brand"><div class="logo">M</div><div><h1>Mini AI</h1><div class="sub">A simple assistant for curious minds</div></div></div><button id="newChat">＋ New chat</button></header>
+<header><div class="brand"><div class="logo">M</div><div><h1>Mini AI</h1><div class="sub">A simple assistant for curious minds</div></div></div><div style="display:flex;gap:9px;align-items:center"><a class="nav-link" href="/">Symptom checker</a><button id="newChat">＋ New chat</button></div></header>
 <main><section class="welcome" id="welcome"><h2>What would you like to know?</h2><p>Ask questions, learn something new, get help with ideas, or explore a topic. Start anywhere.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>Mini AI is thinking…</div></main>
 <form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Mini AI…" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form>
 <div class="hint">AI can make mistakes. Check important information with reliable sources.</div>
