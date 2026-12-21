@@ -1,14 +1,11 @@
 # CareGuide
 
-A professional, responsive health-information chat interface with a server-side AI endpoint.
+A responsive health-information website with a built-in offline-style Mini AI response engine. It does not require an external AI provider, API key, account, or login.
 
 ## Deploy
 
 1. Import this repository into Vercel.
-2. Add the environment variable `GROQ_API_KEY` in Vercel Project Settings → Environment Variables. Get a key from https://console.groq.com/keys.
-3. Redeploy after adding the key.
-
-The key is only read by the serverless function and is never sent to the browser.
+2. Deploy the project. No AI-provider environment variables are required.
 
 ## Important
 
