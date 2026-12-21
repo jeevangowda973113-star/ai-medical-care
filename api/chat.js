@@ -46,26 +46,14 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
   try {
     const body = req.body || {};
-    if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 30) return res.status(400).json({ error: 'Please send a valid conversation.' });
+    if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 30) {
+      return res.status(400).json({ error: 'Please send a valid conversation.' });
+    }
     const messages = body.messages.map(m => {
-      if (!m || !['user','assistant'].includes(m.role) || typeof m.content !== 'string') throw new Error('Invalid message format.');
+      if (!m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string') throw new Error('Invalid message format.');
       return { role: m.role, content: m.content.slice(0, 4000) };
     });
-    const key = process.env.GROQ_API_KEY;
-    if (!key) return res.status(200).json({ reply: localMiniAI(messages), mode: 'mini-ai-fallback' });
-    try {
-      const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.25, max_tokens: 900, messages: [{ role: 'system', content: SYSTEM }, ...messages] })
-      });
-      if (!upstream.ok) return res.status(200).json({ reply: localMiniAI(messages), mode: 'mini-ai-fallback' });
-      const data = await upstream.json();
-      const reply = data.choices?.[0]?.message?.content;
-      return res.status(200).json({ reply: reply || localMiniAI(messages), mode: reply ? 'ai' : 'mini-ai-fallback' });
-    } catch {
-      return res.status(200).json({ reply: localMiniAI(messages), mode: 'mini-ai-fallback' });
-    }
+    return res.status(200).json({ reply: localMiniAI(messages), mode: 'offline-mini-ai' });
   } catch {
     return res.status(400).json({ error: 'Something went wrong with that message. Please try again.' });
   }
