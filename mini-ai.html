@@ -4,25 +4,36 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827"><title>Mini AI — Ask anything</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#24334a;--text:#edf3fb;--muted:#9aabc1;--accent:#69d5c1;--blue:#7ba8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#203b59 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;justify-content:center}
-.app{width:min(900px,100%);min-height:100vh;display:flex;flex-direction:column;padding:24px 22px 18px}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 18px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#69d5c1,#6b9cff);display:grid;place-items:center;color:#071523;font-weight:900;font-size:21px}
-h1{font-size:21px;margin:0;letter-spacing:-.4px}.sub{font-size:13px;color:var(--muted)}button{font:inherit;cursor:pointer}
-#newChat{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:9px 13px}.nav-link{border:1px solid var(--line);background:#17243a;color:var(--accent);border-radius:11px;padding:9px 13px;text-decoration:none;font-size:14px;white-space:nowrap}
-main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;margin:auto 0 26px;padding:38px 12px 10px}.welcome h2{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 12px}.welcome p{color:var(--muted);margin:0 auto;max-width:520px}
-.suggestions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}.suggestions button{border:1px solid var(--line);background:#142137;color:#c9d8e9;border-radius:999px;padding:9px 13px;font-size:14px}
-#messages{display:flex;flex-direction:column;gap:18px;padding:25px 2px;overflow-y:auto;flex:1}.msg{display:flex;gap:12px;align-items:flex-start;max-width:100%}.avatar{flex:0 0 32px;height:32px;border-radius:11px;background:#1b2c43;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:13px 16px;border-radius:4px 16px 16px 16px;max-width:min(720px,calc(100% - 44px));font-size:16px}.user{flex-direction:row-reverse}.user .avatar{background:#244b60;color:#d7fff5}.user .bubble{background:#183449;border-color:#28536a;border-radius:16px 4px 16px 16px}
-.composer{border:1px solid #31445e;background:#111c2e;border-radius:18px;padding:10px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 15px 50px #0003}.composer textarea{flex:1;resize:none;max-height:160px;min-height:48px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:11px 10px}.composer textarea::placeholder{color:#8294ad}.send{height:46px;min-width:48px;border:0;border-radius:13px;background:var(--accent);color:#071923;font-weight:800;font-size:19px}.send:disabled{opacity:.45;cursor:wait}.hint{text-align:center;color:#8192a8;font-size:12px;padding:10px 0 0}.typing{color:var(--muted);font-size:14px;padding:0 0 12px 44px}
-@media(max-width:600px){.app{padding:14px 13px}.welcome{padding-top:24px}.bubble{font-size:15px}.suggestions button{font-size:13px}}
+:root{color-scheme:dark;--bg:#212121;--side:#171717;--panel:#2f2f2f;--line:#3b3b3b;--text:#ececec;--muted:#a1a1aa;--accent:#10a37f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.layout{display:flex;min-height:100vh}.sidebar{width:260px;flex:0 0 260px;background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #252525;transition:margin .2s}
+.side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}.logo{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#06251d;display:grid;place-items:center;font-weight:900}
+.side-btn,.side-link{display:flex;align-items:center;gap:11px;width:100%;border:0;border-radius:9px;background:transparent;color:#e5e5e5;text-decoration:none;padding:11px 12px;text-align:left;font-size:14px}.side-btn:hover,.side-link:hover{background:#262626}.side-btn.primary{border:1px solid #3b3b3b}.side-label{font-size:12px;color:#888;padding:20px 12px 4px}.side-note{margin-top:auto;color:#888;font-size:12px;padding:12px;line-height:1.5}
+.main{min-width:0;flex:1;display:flex;flex-direction:column;min-height:100vh}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #303030}.top-left{display:flex;align-items:center;gap:12px}.top-title{font-size:15px;font-weight:600}.top-actions a{border:1px solid #454545;background:transparent;color:#ddd;border-radius:9px;padding:8px 11px;text-decoration:none;font-size:13px}
+main{width:100%;max-width:850px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 24px}.welcome{text-align:center;margin:auto 0 24px;padding:40px 10px 8px}.welcome h2{font-size:clamp(28px,4vw,36px);line-height:1.2;letter-spacing:-.8px;margin:0 0 12px;font-weight:600}.welcome p{color:#aaa;margin:0 auto;max-width:520px;font-size:15px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;margin:28px auto 0}.suggestions button{border:1px solid #414141;background:transparent;color:#d4d4d4;border-radius:14px;padding:13px 15px;font-size:13px;text-align:left}.suggestions button:hover{background:#303030}
+#messages{display:flex;flex-direction:column;gap:24px;padding:26px 0 36px;overflow-y:auto;flex:1}.msg{display:flex;gap:14px;align-items:flex-start;max-width:100%;width:100%}.avatar{flex:0 0 30px;height:30px;border-radius:50%;background:#10a37f;color:#06251d;display:grid;place-items:center;font-weight:800;font-size:12px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;border:0;padding:2px 0;max-width:calc(100% - 44px);font-size:15px;line-height:1.75;color:#e7e7e7}.user .avatar{background:#555;color:white}.user .bubble{background:#2f2f2f;border:1px solid #3c3c3c;border-radius:18px;padding:10px 15px;max-width:min(690px,calc(100% - 44px))}
+.composer-wrap{width:100%;max-width:850px;margin:0 auto;padding:12px 24px 10px}.composer{border:1px solid #4a4a4a;background:#2f2f2f;border-radius:26px;padding:8px 9px 8px 17px;display:flex;gap:10px;align-items:flex-end}.composer:focus-within{border-color:#666}.composer textarea{flex:1;resize:none;max-height:180px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px 0}.composer textarea::placeholder{color:#aaa}.send{height:38px;min-width:38px;border:0;border-radius:50%;background:#f2f2f2;color:#171717;font-weight:900;font-size:20px}.send:disabled{opacity:.45;cursor:wait}.hint{text-align:center;color:#888;font-size:11px;padding:0 10px 12px}.typing{color:var(--muted);font-size:13px;padding:0 0 12px 44px}
+body.sidebar-hidden .sidebar{margin-left:-260px}.mobile-menu{display:none;border:0;background:transparent;color:#ddd;font-size:20px;padding:4px}
+@media(max-width:720px){.sidebar{position:fixed;z-index:5;top:0;bottom:0;left:0;box-shadow:12px 0 40px #0007}.topbar{padding:0 13px}.top-actions a{display:none}main{padding:0 15px}.composer-wrap{padding:10px 14px}.suggestions{grid-template-columns:1fr}.welcome{padding-top:25px}.mobile-menu{display:block}}
 </style>
 </head>
-<body><div class="app">
-<header><div class="brand"><div class="logo">M</div><div><h1>Mini AI</h1><div class="sub">A simple assistant for curious minds</div></div></div><div style="display:flex;gap:9px;align-items:center"><a class="nav-link" href="/">Symptom checker</a><button id="newChat">＋ New chat</button></div></header>
-<main><section class="welcome" id="welcome"><h2>What would you like to know?</h2><p>Ask questions, learn something new, get help with ideas, or explore a topic. Start anywhere.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>Mini AI is thinking…</div></main>
-<form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Mini AI…" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form>
-<div class="hint">AI can make mistakes. Check important information with reliable sources.</div>
+<body>
+<div class="layout">
+ <aside class="sidebar" id="sidebar">
+  <div class="side-top"><div class="brand"><div class="logo">M</div><span>Mini AI</span></div><button class="mobile-menu" id="closeSidebar" aria-label="Close menu">×</button></div>
+  <button class="side-btn primary" id="newChat">＋ <span>New chat</span></button>
+  <a class="side-link" href="/">＋ <span>Symptom checker</span></a>
+  <div class="side-label">YOUR ASSISTANT</div>
+  <div class="side-note">A simple offline assistant. Ask about learning, maths, coding, business, writing and medical helplines.</div>
+  <div class="side-note">Mini AI can make mistakes. For emergencies in India, call 112.</div>
+ </aside>
+ <section class="main">
+  <header class="topbar"><div class="top-left"><button class="mobile-menu" id="openSidebar" aria-label="Open menu">☰</button><div class="top-title">Mini AI <span style="color:#888;font-weight:400">⌄</span></div></div><div class="top-actions"><a href="/">Symptom checker</a></div></header>
+  <main><section class="welcome" id="welcome"><h2>What can I help with?</h2><p>Ask a question or choose a suggestion to get started.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>Mini AI is thinking…</div></main>
+  <div class="composer-wrap"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Mini AI" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form></div>
+  <div class="hint">Mini AI may make mistakes. Verify important medical information with a healthcare professional.</div>
+ </section>
 </div>
 <script>
 const form=document.querySelector('#form'),input=document.querySelector('#prompt'),messages=document.querySelector('#messages'),welcome=document.querySelector('#welcome'),send=document.querySelector('#send');
@@ -83,4 +94,7 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));
 document.querySelector('#newChat').addEventListener('click',()=>{messages.replaceChildren();welcome.style.display='block';input.focus()});
+
+document.querySelector('#openSidebar').addEventListener('click',()=>document.body.classList.remove('sidebar-hidden'));
+document.querySelector('#closeSidebar').addEventListener('click',()=>document.body.classList.add('sidebar-hidden'));
 </script></body></html>
