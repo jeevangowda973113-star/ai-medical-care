@@ -13,6 +13,11 @@ function localMiniAI(messages) {
   if (emergency.some(pattern => pattern.test(latest))) {
     return "This could be an emergency. Please tell a trusted adult immediately and get emergency medical help now. In India, call 112 or go to the nearest emergency department. Do not wait for an online reply.\n\nI can provide general information, but I cannot assess an emergency through chat.";
   }
+  // Educational question about heart-attack warning signs (not a report of current symptoms).
+  if (/\b(heart\s*attack|cardiac arrest)\b/.test(latest) &&
+      /\b(signs?|symptoms?|warning|what are|tell me|explain|about)\b/.test(latest)) {
+    return "Common warning signs of a heart attack can include:\n• Chest discomfort: pressure, tightness, squeezing, or pain in the centre of the chest. It may last several minutes or come and go.\n• Discomfort in one or both arms, the back, neck, jaw, or stomach.\n• Shortness of breath, with or without chest discomfort.\n• Cold sweat, nausea, or feeling light-headed.\n\nSymptoms can vary, and not everyone has the same signs. If you or someone nearby has possible heart-attack symptoms right now, tell a trusted adult and call 112 in India immediately. Do not wait for symptoms to pass or rely on this chat.\n\nAre you asking for general information, or is someone experiencing symptoms right now?";
+  }
   if (/\b(hello|hi|hey|good morning|good evening)\b/.test(latest)) {
     return "Hello, I'm AI Symptom Checker. I can help explain common symptoms and general health topics. What are you experiencing, and when did it begin? Please avoid sharing your name or other identifying details.";
   }
@@ -38,7 +43,7 @@ function localMiniAI(messages) {
     return "I'm AI Symptom Checker, a basic built-in health information helper connected to the Mini AI-style response system. I can explain common symptoms, ask follow-up questions, and share general guidance. I do not diagnose conditions, prescribe treatment, or replace a healthcare professional.";
   }
   if (/\b(thank you|thanks)\b/.test(latest)) return "You're welcome. If you have another health question, you can ask it here. If symptoms concern you, please involve a trusted adult or healthcare professional.";
-  if (/\\b(help me understand|understand a symptom|i have a symptom|i feel unwell|something is wrong|health question|symptom)\\b/.test(latest)) {
+  if (/\b(help me understand|understand a symptom|i have a symptom|i feel unwell|something is wrong|health question|symptom)\b/.test(latest)) {
     return "I can help you understand symptoms in general terms. I cannot diagnose you, but I can ask useful questions and explain what information may matter.\n\nPlease tell me:\n1. What is the main symptom?\n2. When did it start?\n3. Is it mild, moderate, or severe?\n4. Is it constant or does it come and go?\n5. Are there any other symptoms?\n\nPlease do not share your name, address, or other identifying details. If you have chest pain, severe trouble breathing, fainting, signs of stroke, or another immediate danger, tell a trusted adult and call 112 in India.";
   }
   return "I can help explain common health topics and symptoms in general terms. Tell me what you are experiencing, when it started, how severe it feels, and whether you have any other symptoms.\n\nI cannot diagnose or recommend medication. Please involve a trusted adult and a qualified healthcare professional for personal medical advice. If you have chest pain, severe trouble breathing, fainting, signs of stroke, or another immediate danger, call 112 in India.";
