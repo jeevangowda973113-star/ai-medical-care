@@ -38,7 +38,10 @@ function localMiniAI(messages) {
     return "I'm CareGuide, a basic built-in health information helper connected to the Mini AI-style response system. I can explain common symptoms, ask follow-up questions, and share general guidance. I do not diagnose conditions, prescribe treatment, or replace a healthcare professional.";
   }
   if (/\b(thank you|thanks)\b/.test(latest)) return "You're welcome. If you have another health question, you can ask it here. If symptoms concern you, please involve a trusted adult or healthcare professional.";
-  return "I can help with general health information, but this version is running in offline-style Mini AI mode and cannot understand every question. Please describe the main symptom, when it started, how severe it feels, and any other symptoms.\n\nI can't diagnose or recommend medication. Please involve a trusted adult and a qualified healthcare professional for personal medical advice. If you have chest pain, severe trouble breathing, fainting, signs of stroke, or another immediate danger, call 112 in India.";
+  if (/\\b(help me understand|understand a symptom|i have a symptom|i feel unwell|something is wrong|health question|symptom)\\b/.test(latest)) {
+    return "I can help you understand symptoms in general terms. I cannot diagnose you, but I can ask useful questions and explain what information may matter.\\n\\nPlease tell me:\\n1. What is the main symptom?\\n2. When did it start?\\n3. Is it mild, moderate, or severe?\\n4. Is it constant or does it come and go?\\n5. Are there any other symptoms?\\n\\nPlease do not share your name, address, or other identifying details. If you have chest pain, severe trouble breathing, fainting, signs of stroke, or another immediate danger, tell a trusted adult and call 112 in India.";
+  }
+  return "I can help explain common health topics and symptoms in general terms. Tell me what you are experiencing, when it started, how severe it feels, and whether you have any other symptoms.\\n\\nI cannot diagnose or recommend medication. Please involve a trusted adult and a qualified healthcare professional for personal medical advice. If you have chest pain, severe trouble breathing, fainting, signs of stroke, or another immediate danger, call 112 in India.";
 }
 
 export default async function handler(req, res) {
