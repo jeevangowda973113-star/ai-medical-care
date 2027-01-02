@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>Mini AI — Ask anything</title>
+<meta name="theme-color" content="#101827"><title>AI Symptom Checker — Health assistant</title>
 <style>
 :root{color-scheme:dark;--bg:#212121;--side:#171717;--panel:#2f2f2f;--line:#3b3b3b;--text:#ececec;--muted:#a1a1aa;--accent:#10a37f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -21,7 +21,7 @@ body.sidebar-hidden .sidebar{margin-left:-260px}.mobile-menu{display:none;border
 <body>
 <div class="layout">
  <aside class="sidebar" id="sidebar">
-  <div class="side-top"><div class="brand"><div class="logo">M</div><span>Mini AI</span></div><button class="mobile-menu" id="closeSidebar" aria-label="Close menu">×</button></div>
+  <div class="side-top"><div class="brand"><div class="logo">M</div><span>AI Symptom Checker</span></div><button class="mobile-menu" id="closeSidebar" aria-label="Close menu">×</button></div>
   <button class="side-btn primary" id="newChat">＋ <span>New chat</span></button>
   <a class="side-link" href="/">＋ <span>Symptom checker</span></a>
   <div class="side-label">YOUR ASSISTANT</div>
@@ -29,9 +29,9 @@ body.sidebar-hidden .sidebar{margin-left:-260px}.mobile-menu{display:none;border
   <div class="side-note">Mini AI can make mistakes. For emergencies in India, call 112.</div>
  </aside>
  <section class="main">
-  <header class="topbar"><div class="top-left"><button class="mobile-menu" id="openSidebar" aria-label="Open menu">☰</button><div class="top-title">Mini AI <span style="color:#888;font-weight:400">⌄</span></div></div><div class="top-actions"><a href="/">Symptom checker</a></div></header>
-  <main><section class="welcome" id="welcome"><h2>What can I help with?</h2><p>Ask a question or choose a suggestion to get started.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>Mini AI is thinking…</div></main>
-  <div class="composer-wrap"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Mini AI" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form></div>
+  <header class="topbar"><div class="top-left"><button class="mobile-menu" id="openSidebar" aria-label="Open menu">☰</button><div class="top-title">AI Symptom Checker <span style="color:#888;font-weight:400">⌄</span></div></div><div class="top-actions"><a href="/">Symptom checker</a></div></header>
+  <main><section class="welcome" id="welcome"><h2>What can I help with?</h2><p>Ask a question or choose a suggestion to get started.</p><div class="suggestions"><button>Explain a difficult topic simply</button><button>Help me build a business idea</button><button>Write a short professional email</button><button>Teach me basic coding</button></div></section><div id="messages" aria-live="polite"></div><div id="typing" class="typing" hidden>AI Symptom Checker is preparing a response…</div></main>
+  <div class="composer-wrap"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message AI Symptom Checker" aria-label="Your message"></textarea><button class="send" id="send" aria-label="Send message">↑</button></form></div>
   <div class="hint">Mini AI may make mistakes. Verify important medical information with a healthcare professional.</div>
  </section>
 </div>
